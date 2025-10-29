@@ -1,74 +1,36 @@
-
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { stories } from '@/lib/placeholder-data';
 import { Button } from '@/components/ui/button';
 import StoryCard from '@/components/story/story-card';
 import DonationButton from '@/components/donation-button';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
-
-  useEffect(() => {
-    const style = `
-      @keyframes keyframes-fade-in-up {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      .animate-fade-in-up {
-        animation: keyframes-fade-in-up 0.8s ease-out forwards;
-        opacity: 0;
-      }
-      .animation-delay-300 {
-        animation-delay: 0.3s;
-      }
-      .animation-delay-600 {
-        animation-delay: 0.6s;
-      }
-    `;
-    const styleElement = document.createElement('style');
-    styleElement.innerHTML = style;
-    document.head.appendChild(styleElement);
-
-    return () => {
-      document.head.removeChild(styleElement);
-    };
-  }, []);
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] w-full">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover object-center"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
+        <Image
+          src="/bg.jpg"
+          alt="Background"
+          fill
+          className="object-cover object-center"
+          priority
+        />
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="text-4xl md:text-6xl font-bold font-headline animate-fade-in-up">
+        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4 animate-fade-in-up">
+          <h1 className="text-4xl md:text-6xl font-bold font-headline">
             Your Story Matters.
           </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl animate-fade-in-up animation-delay-300">
+          <p className="mt-4 max-w-2xl text-lg md:text-xl animation-delay-300">
             A platform for sharing stories, receiving help, and changing lives. Your voice deserves to be heard, and your generosity can write a new chapter.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-600">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 animation-delay-600">
             <Button asChild size="lg">
               <Link href="/stories">Read Stories</Link>
             </Button>
@@ -134,6 +96,29 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <style jsx>{`
+        @keyframes keyframes-fade-in-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-up {
+          animation: keyframes-fade-in-up 0.8s ease-out forwards;
+          opacity: 0;
+        }
+        .animation-delay-300 {
+          animation-delay: 0.3s;
+        }
+        .animation-delay-600 {
+          animation-delay: 0.6s;
+        }
+      `}</style>
     </div>
   );
 }
