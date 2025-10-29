@@ -45,21 +45,6 @@ export default function Header() {
             ))}
           </nav>
         </div>
-
-        <div className="flex flex-1 items-center justify-end gap-2">
-          <div className="hidden md:flex md:gap-2">
-            <Button asChild variant="ghost">
-              <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/signup">Sign Up</Link>
-            </Button>
-            <DonationButton />
-          </div>
-          <div className="md:hidden">
-             <DonationButton size="sm" />
-          </div>
-        </div>
       </div>
     </header>
   );
