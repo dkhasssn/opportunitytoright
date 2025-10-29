@@ -1,0 +1,11 @@
+import Link from 'next/link';
+
+export default function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-2">
+      <span className="text-xl font-bold tracking-tight text-foreground">
+        Opportunity To Write
+      </span>
+    </Link>
+  );
+}
