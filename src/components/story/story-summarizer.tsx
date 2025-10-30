@@ -46,9 +46,7 @@ export default function StorySummarizer({ storyText }: StorySummarizerProps) {
 
   return (
     <>
-      <Button variant="outline" className="w-full md:w-auto" onClick={handleSummarize}>
-        <Wand2 className="mr-2 h-4 w-4" /> Get AI Summary
-      </Button>
+      
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>

@@ -31,7 +31,7 @@ export function NavMenu() {
       </SheetTrigger>
       <SheetContent side="left" className="w-[300px]">
         <div className="p-4">
-          <Logo />
+          
         </div>
         <div className="flex flex-col gap-2 p-4">
           {navItems.map((item) => (
@@ -50,15 +50,7 @@ export function NavMenu() {
               {item.label}
             </Link>
           ))}
-          <div className="mt-4 flex flex-col gap-2">
-            <Button asChild variant="outline">
-              <Link href="/login" onClick={() => setIsOpen(false)}>Login</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/signup" onClick={() => setIsOpen(false)}>Sign Up</Link>
-            </Button>
-            <DonationButton />
-          </div>
+        
         </div>
       </SheetContent>
     </Sheet>

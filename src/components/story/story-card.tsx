@@ -20,14 +20,13 @@ export default function StoryCard({ story }: StoryCardProps) {
             alt={story.image.description}
             fill
             className="object-cover"
-            data-ai-hint={story.image.imageHint}
+            data-ai-hint={story.image.imageHint}by
           />
         </div>
       </CardHeader>
       <CardContent className="flex-1 p-6">
         <CardTitle className="text-xl font-headline">{story.title}</CardTitle>
-        <p className="text-sm text-muted-foreground mt-1">by {story.author}</p>
-        <CardDescription className="mt-4 line-clamp-3">{story.excerpt}</CardDescription>
+                <CardDescription className="mt-4 line-clamp-3">{story.excerpt}</CardDescription>
       </CardContent>
       <CardFooter className="p-6 pt-0">
         <Button asChild variant="link" className="p-0 h-auto">

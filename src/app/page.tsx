@@ -31,9 +31,7 @@ export default function Home() {
             A platform for sharing stories, receiving help, and changing lives. Your voice deserves to be heard, and your generosity can write a new chapter.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 animation-delay-600">
-            <Button asChild size="lg">
-              <Link href="/stories">Read Stories</Link>
-            </Button>
+           
             <DonationButton size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-black" />
           </div>
         </div>
@@ -53,11 +51,7 @@ export default function Home() {
               <StoryCard key={story.id} story={story} />
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <Button asChild variant="outline" size="lg">
-              <Link href="/stories">View All Stories</Link>
-            </Button>
-          </div>
+      
         </div>
       </section>
 
